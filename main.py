@@ -277,25 +277,27 @@ def main():
     except Exception:
         pass
 
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     input_files = []
     try:
         input_files = sorted(
-            name for name in os.listdir("/input") if name.endswith(".in")
+            name for name in os.listdir(input_dir) if name.endswith(".in")
         )
     except Exception:
         input_files = []
 
     if input_files:
         try:
-            os.makedirs("/output", exist_ok=True)
+            os.makedirs(output_dir, exist_ok=True)
         except Exception:
             pass
         stdout_parts = []
         for name in input_files:
-            with open(os.path.join("/input", name), "rb") as fh:
+            with open(os.path.join(input_dir, name), "rb") as fh:
                 result = solve_batch(fh.read())
             stdout_parts.append(result)
-            out_path = os.path.join("/output", name[:-3] + ".out")
+            out_path = os.path.join(output_dir, name[:-3] + ".out")
             with open(out_path, "w") as fh:
                 fh.write(result)
             try:
